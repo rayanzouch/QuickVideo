@@ -42,7 +42,8 @@ jobs:
           path: build/QuickVideo.exe
           if-no-files-found: error
   mac:
-    runs-on: macos-15
+    # Use the current runner pool. The app still targets macOS 15 on both CPUs.
+    runs-on: macos-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4

@@ -21,8 +21,16 @@ jobs:
       - name: Install test utilities
         shell: pwsh
         run: |
-          if (!(Get-Command ffprobe.exe -ErrorAction SilentlyContinue)) {
+          if (!(Get-Command ffprobe.exe -ErrorAction SilentlyContinue) -or
+              !(Get-Command ffmpeg.exe -ErrorAction SilentlyContinue)) {
             choco install ffmpeg -y --no-progress
+          }
+          # The audio pipe validates the encoder PID. Launch FFmpeg directly
+          # instead of using the Chocolatey wrapper process.
+          $tools = Join-Path $env:ChocolateyInstall 'lib\ffmpeg\tools'
+          if (Test-Path -LiteralPath $tools) {
+            $encoder = Get-ChildItem -LiteralPath $tools -Recurse -Filter ffmpeg.exe -File | Select-Object -First 1
+            if ($encoder) { $encoder.DirectoryName >> $env:GITHUB_PATH }
           }
       - name: Test native encoder with synthetic video and audio
         run: ./windows/build.ps1 -Tests

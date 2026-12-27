@@ -44,7 +44,7 @@ namespace QuickVideo {
         public string Input() {
             if (!prepared.WaitOne(5000)) throw new TimeoutException("Le périphérique audio ne répond pas.");
             if (Error!=null) throw new InvalidOperationException(Error);
-            return " -thread_queue_size 128 -probesize 32 -analyzeduration 1 -f " + format +
+            return " -probesize 32 -analyzeduration 1 -f " + format +
                 " -ar " + rate + " -ac " + channels + @" -i \\.\pipe\" + name;
         }
         long At(long qpc) { return (long)((qpc-first)*(rate/10000000.0)); }

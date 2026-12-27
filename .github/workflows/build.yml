@@ -1,0 +1,54 @@
+name: Build and verify QuickVideo
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build Windows x64
+        run: ./windows/build.ps1
+      - name: Install test utilities
+        shell: pwsh
+        run: |
+          if (!(Get-Command ffprobe.exe -ErrorAction SilentlyContinue)) {
+            choco install ffmpeg -y --no-progress
+          }
+      - name: Test native encoder with synthetic video and audio
+        run: ./windows/build.ps1 -Tests
+      - name: Test optional CPU compatibility mode
+        run: ./windows/build.ps1 -Tests -Ffmpeg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: QuickVideo-Windows-x64
+          path: build/QuickVideo.exe
+          if-no-files-found: error
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify settings and transitions
+        run: |
+          mkdir -p build
+          xcrun swiftc -swift-version 5 macos/Policy.swift tests/Mac.swift -o build/Checks
+          build/Checks
+      - name: Build universal macOS app and check ad-hoc signature
+        run: bash macos/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: QuickVideo-macOS-universal
+          path: build/QuickVideo-macOS.zip
+          if-no-files-found: error

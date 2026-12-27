@@ -1,0 +1,20 @@
+{
+  "name": "QuickVideo",
+  "maxWidth": 1920,
+  "maxHeight": 1080,
+  "frameRates": [30, 60],
+  "maxSeconds": 86400,
+  "defaults": {
+    "fps": 30,
+    "seconds": 0,
+    "systemAudio": false,
+    "microphone": false,
+    "copyFile": false
+  },
+  "transitions": {
+    "idle":       {"toggle": "starting"},
+    "starting":   {"ready": "recording", "toggle": "stopping", "failed": "idle", "done": "idle"},
+    "recording":  {"toggle": "stopping", "timeout": "stopping", "failed": "idle", "done": "idle"},
+    "stopping":   {"done": "idle", "failed": "idle"}
+  }
+}

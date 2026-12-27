@@ -1,0 +1,21 @@
+QuickVideo   /   Aperçu Windows x64
+
+1. Extrais l’archive, puis lance QuickVideo.exe.
+2. Choisis tes réglages et clique sur « Activer le raccourci ».
+3. Appuie sur Ctrl + Maj + R pour lancer la capture de l’écran principal.
+4. Appuie à nouveau pour arrêter et attends la confirmation de sauvegarde.
+
+Tu peux aussi cliquer sur l’icône dans la zone de notification.
+Un clic droit ouvre les réglages, le dossier des clips et le bilan de la dernière
+capture Windows. Si le raccourci est déjà pris, choisis-en un autre.
+
+Le dossier par défaut est Vidéos\QuickVideo. Tous les éléments visibles sur
+l’écran sont enregistrés, y compris les notifications. Le micro et le son du
+PC sont désactivés au départ. Active-les dans les réglages si nécessaire.
+
+Le mode Windows (auto) ne demande pas FFmpeg. Les autres modes sont optionnels
+et nécessitent une installation séparée de FFmpeg 8 complet. Si un jeu passe
+au noir en plein écran exclusif, essaie le mode fenêtré sans bordure.
+
+Cette version de test n’est pas signée. Les vérifications ont utilisé des
+images et des sons de synthèse. La capture réelle reste à valider.
